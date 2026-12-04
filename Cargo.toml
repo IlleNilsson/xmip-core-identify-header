@@ -3,7 +3,7 @@ name = "xmip-core-identify-header"
 version.workspace = true
 edition.workspace = true
 license.workspace = true
-repository = "https://github.com/IlleNilsson/xmip-core-identify-header"
+repository = "https://github.com/xmip-io/xmip-core-identify-header"
 description = "Identify by header: one named transport header, scheme-aware for Authorization; a transport-layer claim, passed. A xmip-core-identify technology."
 publish.workspace = true
 
