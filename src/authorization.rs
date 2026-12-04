@@ -7,8 +7,8 @@
 
 use identify::authorization::{self, bearer_short, parameter};
 use identify::evidence;
+use identify::mechanism;
 use identify::{IdentifyError, Presented};
-use xcore::mechanism;
 
 /// The claim an `Authorization` value makes, by its scheme.
 ///
@@ -27,7 +27,7 @@ pub fn present(value: &str) -> Result<Option<Presented>, IdentifyError> {
         "bearer" => bearer(credential)?,
         "digest" => digest(credential)?,
         "ntlm" | "negotiate" => return Ok(None),
-        _ => Presented::passed(mechanism::header(), value.trim())
+        _ => Presented::passed(crate::mechanism(), value.trim())
             .with_evidence("header.name", "authorization"),
     };
 

@@ -6,7 +6,7 @@
 //! `http.header.<name>`, the name lowercased, and the identifier is built
 //! naming one of them. For most headers the value is the claim as written —
 //! an `X-Party-Id`, an `X-Client-Name` — under
-//! [`xcore::mechanism::header`], passed and nothing behind it.
+//! [`mechanism`], passed and nothing behind it.
 //!
 //! `Authorization` is the exception, and the identifier is scheme-aware for
 //! it because the header is not a name but a credential whose scheme says
@@ -39,6 +39,20 @@ use context::property;
 use identify::{IdentifyError, Presented, StreamArrival, TransportIdentifier};
 use xcore::{Arriving, Mechanism};
 
+/// The mechanism this module implements, declared here.
+///
+/// One named transport header, read as presented.
+#[must_use]
+pub fn mechanism() -> Mechanism {
+    Mechanism::declare(
+        env!("CARGO_PKG_NAME"),
+        "header",
+        xcore::IdentityClass::SharedSecret,
+        xcore::Layer::Transport,
+        xcore::Assurance::Identifies,
+    )
+}
+
 /// Reads one named header.
 #[derive(Clone, Debug)]
 pub struct HeaderIdentifier {
@@ -67,7 +81,7 @@ impl HeaderIdentifier {
 
 impl TransportIdentifier for HeaderIdentifier {
     fn mechanism(&self) -> Mechanism {
-        xcore::mechanism::header()
+        crate::mechanism()
     }
 
     fn identify(&self, arrival: &StreamArrival<'_>) -> Result<Option<Presented>, IdentifyError> {
